@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قواعدِ تجوید — بنیادی سے مکمل تک</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400..700&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-deep:#0b2e24;
+    --bg-deep2:#0f3a2c;
+    --panel:#123b2e;
+    --paper:#f6eeda;
+    --paper2:#efe4c8;
+    --gold:#c9a227;
+    --gold-light:#e8c766;
+    --maroon:#8a2a3a;
+    --ink:#20241d;
+    --text-light:#f3ecd8;
+    --muted:#bcd3c6;
+    --line:rgba(201,162,39,.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 700px at 85% -10%, #164638 0%, transparent 60%),
+      radial-gradient(1000px 600px at -10% 10%, #0f3f30 0%, transparent 55%),
+      var(--bg-deep);
+    color:var(--text-light);
+    font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;
+    line-height:2.3;
+    font-size:17px;
+  }
+  h1,h2,h3,.nastaliq{
+    font-family:'Noto Nastaliq Urdu', serif;
+    font-weight:700;
+  }
+  p, li, td, .card p, .mk-info p{
+    font-family:'Noto Nastaliq Urdu','Noto Naskh Arabic',serif;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* subtle geometric border pattern */
+  .zigzag{
+    height:14px;
+    background-image:
+      linear-gradient(135deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(225deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(45deg, var(--gold) 25%, transparent 25%),
+      linear-gradient(315deg, var(--gold) 25%, transparent 25%);
+    background-position: 10px 0, 10px 0, 0 0, 0 0;
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+    opacity:.55;
+  }
+
+  /* ===== NAV ===== */
+  header.site{
+    position:sticky; top:0; z-index:50;
+    background:linear-gradient(180deg, rgba(11,46,36,.97), rgba(11,46,36,.9));
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px; max-width:1100px; margin:0 auto;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand .mark{
+    width:38px;height:38px;border-radius:50%;
+    border:2px solid var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    color:var(--gold-light); font-size:20px;
+  }
+  .brand span.title{font-size:22px; color:var(--gold-light);}
+  nav.links{display:flex; gap:22px; flex-wrap:wrap; font-size:15px;}
+  nav.links a{
+    text-decoration:none; color:var(--muted); padding:6px 4px; border-bottom:2px solid transparent;
+    transition:.2s;
+  }
+  nav.links a:hover{color:var(--gold-light); border-color:var(--gold);}
+
+  /* ===== HERO ===== */
+  .hero{
+    text-align:center; padding:90px 24px 70px; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(45deg, var(--gold) 0 1px, transparent 1px 34px),
+      repeating-linear-gradient(-45deg, var(--gold) 0 1px, transparent 1px 34px);
+    opacity:.05;
+    pointer-events:none;
+  }
+  .hero .kicker{
+    color:var(--gold-light); letter-spacing:2px; font-size:15px; margin-bottom:18px;
+    font-family:'Noto Naskh Arabic';
+  }
+  .hero h1{
+    font-size:clamp(38px,6vw,64px); color:var(--paper); margin:0 0 20px;
+    text-shadow:0 2px 18px rgba(0,0,0,.35);
+  }
+  .hero p.lead{
+    max-width:680px; margin:0 auto 34px; color:var(--muted); font-size:19px;
+  }
+  .cta-row{display:flex; gap:16px; justify-content:center; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:13px 30px; border-radius:6px; text-decoration:none;
+    font-size:17px; border:1px solid transparent; cursor:pointer; transition:.2s;
+    font-family:'Noto Naskh Arabic';
+  }
+  .btn-gold{background:linear-gradient(180deg,var(--gold-light),var(--gold)); color:#22200e; font-weight:700;}
+  .btn-gold:hover{transform:translateY(-2px); box-shadow:0 8px 22px rgba(201,162,39,.35);}
+  .btn-ghost{border-color:var(--gold); color:var(--gold-light);}
+  .btn-ghost:hover{background:rgba(201,162,39,.12);}
+
+  /* ===== SECTIONS ===== */
+  section{padding:76px 24px;}
+  section.alt{background:linear-gradient(180deg, rgba(0,0,0,.14), transparent);}
+  .eyebrow{
+    color:var(--gold); font-size:14px; letter-spacing:1px; margin-bottom:10px; display:block;
+  }
+  h2.section-title{
+    font-size:clamp(28px,4vw,38px); color:var(--paper); margin:0 0 14px;
+  }
+  p.section-desc{color:var(--muted); max-width:760px; font-size:17px; margin-bottom:44px;}
+
+  /* Cards on parchment */
+  .card{
+    background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink);
+    border-radius:10px;
+    padding:26px 28px;
+    box-shadow:0 12px 30px rgba(0,0,0,.28), inset 0 0 0 1px rgba(0,0,0,.04);
+    position:relative;
+  }
+  .card::before{
+    content:"";
+    position:absolute; inset:8px;
+    border:1px solid rgba(122,42,58,.25);
+    border-radius:6px;
+    pointer-events:none;
+  }
+  .card h3{font-size:24px; margin:0 0 10px; color:var(--maroon);}
+  .card p{margin:0 0 8px; font-size:17px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+  @media(max-width:820px){ .grid2,.grid3{grid-template-columns:1fr;} }
+
+  .letters{
+    display:flex; flex-wrap:wrap; gap:8px; margin:14px 0;
+  }
+  .letter-chip{
+    background:var(--maroon); color:var(--paper);
+    font-family:'Noto Nastaliq Urdu';
+    font-size:22px; min-width:40px; text-align:center;
+    padding:4px 10px; border-radius:8px;
+  }
+  .example{
+    background:rgba(122,42,58,.06); border-right:4px solid var(--maroon);
+    padding:10px 14px; border-radius:6px; margin-top:10px; font-size:19px;
+  }
+  .badge-harakat{
+    display:inline-block; background:var(--gold); color:#231e00; font-weight:700;
+    border-radius:20px; padding:3px 14px; font-size:14px; font-family:'Noto Naskh Arabic';
+    margin-inline-end:8px;
+  }
+
+  /* ===== MAKHARIJ INTERACTIVE ===== */
+  .makharij-wrap{
+    display:grid; grid-template-columns:1fr 1.1fr; gap:36px; align-items:start;
+  }
+  @media(max-width:900px){ .makharij-wrap{grid-template-columns:1fr;} }
+  .diagram-box{
+    background:rgba(0,0,0,.18); border:1px solid var(--line); border-radius:14px;
+    padding:18px; text-align:center;
+  }
+  .diagram-box svg{width:100%; max-width:420px; height:auto;}
+  .hotspot{cursor:pointer; transition:.25s;}
+  .hotspot circle{fill:var(--gold); opacity:.85;}
+  .hotspot:hover circle, .hotspot.active circle{opacity:1;}
+  .hotspot.active circle{fill:#ff5a6e;}
+  .hotspot text{
+    font-family:'Noto Naskh Arabic'; font-size:13px; fill:#1c1c1c; font-weight:700;
+  }
+  .region{fill:rgba(232,199,102,.10); stroke:rgba(232,199,102,.55); stroke-width:1.5; transition:.3s;}
+  .region.active{fill:rgba(255,90,110,.30); stroke:#ff5a6e; stroke-width:2.4;}
+
+  .makharij-btns{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:22px;}
+  .mk-btn{
+    padding:10px 18px; border-radius:8px; border:1px solid var(--gold);
+    background:transparent; color:var(--gold-light); cursor:pointer;
+    font-family:'Noto Nastaliq Urdu'; font-size:18px; transition:.2s;
+  }
+  .mk-btn:hover{background:rgba(201,162,39,.15);}
+  .mk-btn.active{background:var(--gold); color:#231e00; font-weight:700;}
+
+  .mk-info{
+    background:linear-gradient(180deg,var(--paper),var(--paper2)); color:var(--ink);
+    border-radius:10px; padding:24px 26px; min-height:230px;
+    box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  .mk-info h3{color:var(--maroon); font-size:26px; margin:0 0 10px;}
+  .mk-info .sub{color:#555; font-size:14px; margin-bottom:14px; font-family:'Noto Naskh Arabic';}
+
+  /* Waqf table */
+  table.waqf{
+    width:100%; border-collapse:collapse; background:linear-gradient(180deg,var(--paper),var(--paper2));
+    color:var(--ink); border-radius:10px; overflow:hidden; box-shadow:0 12px 30px rgba(0,0,0,.28);
+  }
+  table.waqf th, table.waqf td{
+    padding:14px 18px; text-align:right; border-bottom:1px solid rgba(122,42,58,.2); font-size:16.5px;
+  }
+  table.waqf th{background:var(--maroon); color:var(--paper); font-family:'Noto Nastaliq Urdu'; font-size:18px;}
+  table.waqf tr:last-child td{border-bottom:none;}
+  .sign{
+    font-family:'Noto Nastaliq Urdu'; font-size:24px; color:var(--maroon); font-weight:700;
+  }
+
+  footer{
+    text-align:center; padding:50px 24px 60px; color:var(--muted); font-size:15px;
+    border-top:1px solid var(--line); margin-top:40px;
+  }
+  footer .gold{color:var(--gold-light);}
+
+  .author-credit{
+    color:var(--gold-light); font-size:15px; letter-spacing:.5px; margin-top:-14px;
+  }
+  .author-credit span{
+    font-family:'Noto Nastaliq Urdu'; font-size:19px; border-bottom:1px solid var(--gold); padding-bottom:1px;
+  }
+
+  /* reading progress bar */
+  #progress-bar{
+    position:fixed; top:0; right:0; left:0; height:3px; z-index:60;
+    background:linear-gradient(90deg,var(--gold),var(--gold-light));
+    width:0%; transition:width .1s linear;
+  }
+
+  /* back to top */
+  #back-to-top{
+    position:fixed; bottom:26px; left:26px; z-index:60;
+    width:48px; height:48px; border-radius:50%;
+    background:linear-gradient(180deg,var(--gold-light),var(--gold));
+    color:#231e00; border:none; cursor:pointer; font-size:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.35);
+    display:flex; align-items:center; justify-content:center;
+    opacity:0; pointer-events:none; transition:.3s;
+  }
+  #back-to-top.show{opacity:1; pointer-events:auto;}
+  #back-to-top:hover{transform:translateY(-3px);}
+
+  ::selection{background:var(--gold); color:#20240e;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<header class="site">
+  <div class="navbar">
+    <div class="brand">
+      <div class="mark">﴾﴿</div>
+      <span class="title nastaliq">قواعدِ تجوید</span>
+    </div>
+    <nav class="links">
+      <a href="#intro">تعارف</a>
+      <a href="#makharij">مخارج</a>
+      <a href="#sifaat">صفات</a>
+      <a href="#noon-sakin">نون ساکن</a>
+      <a href="#meem-sakin">میم ساکن</a>
+      <a href="#qalqalah">قلقلہ</a>
+      <a href="#madd">مدود</a>
+      <a href="#ghunnah">غنہ</a>
+      <a href="#lam-ra">لام و را</a>
+      <a href="#waqf">علاماتِ وقف</a>
+    </nav>
+  </div>
+  <div class="zigzag"></div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <span class="kicker">قرآنِ کریم کی درست تلاوت کا علم</span>
+  <h1 class="nastaliq">قواعدِ تجوید</h1>
+  <p class="lead">بنیادی مخارج سے لے کر نون ساکن، میم ساکن، قلقلہ، مدود اور غنہ تک — ہر قاعدہ آسان زبان میں، مثالوں کے ساتھ۔ مخارجِ حروف کو خود کلک کر کے تصویری خاکے کی صورت میں سمجھیں۔</p>
+  <p class="author-credit">مرتب کردہ از <span>زین رفیق</span></p>
+  <div class="cta-row">
+    <a href="#makharij" class="btn btn-gold">مخارجِ حروف دیکھیں</a>
+    <a href="#intro" class="btn btn-ghost">تعارف پڑھیں</a>
+  </div>
+</section>
+<div class="zigzag"></div>
+
+<!-- ================= INTRO ================= -->
+<section id="intro">
+  <div class="wrap">
+    <span class="eyebrow">پہلا سبق</span>
+    <h2 class="section-title nastaliq">تجوید کیا ہے؟</h2>
+    <p class="section-desc">تجوید کا لغوی معنی ہے "خوب بنانا"۔ اصطلاح میں تجوید اس علم کو کہتے ہیں جس کے ذریعے ہر حرف کو اس کے صحیح مخرج (نکلنے کی جگہ) اور اس کی مستحق صفات کے ساتھ ادا کیا جاتا ہے، تاکہ قرآنِ کریم کی تلاوت غلطی سے محفوظ رہے۔</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>تجوید کی اہمیت</h3>
+        <p>قرآنِ کریم اللہ تعالیٰ کا کلام ہے، اور اسے اسی طرح پڑھنا ضروری ہے جیسے یہ نازل ہوا۔ غلط مخرج یا غلط صفت سے حرف کا تلفظ بدل جانے سے معنی بدل سکتا ہے، اسی لیے علماء نے تجوید کو "فرضِ کفایہ" یا بعض کے نزدیک انفرادی طور پر ضروری قرار دیا ہے۔</p>
+      </div>
+      <div class="card">
+        <h3>تجوید سیکھنے کا طریقہ</h3>
+        <p>تجوید کے قواعد کتابوں سے سمجھے جا سکتے ہیں، لیکن صحیح تلفظ کسی مستند استاد سے زبانی سیکھنا اور ان سے تصحیح کروانا لازمی ہے۔ یہ ویب سائٹ قواعد سمجھنے میں مدد دیتی ہے، مشق کسی حافظ یا قاری سے کریں۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAKHARIJ ================= -->
+<section id="makharij" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">بنیادی سبق</span>
+    <h2 class="section-title nastaliq">مخارجِ حروف</h2>
+    <p class="section-desc">"مخرج" اس جگہ کو کہتے ہیں جہاں سے حرف کی آواز نکلتی ہے۔ علماء نے حروف کے مخارج کو پانچ بڑے حصوں میں تقسیم کیا ہے۔ نیچے دیے گئے بٹن پر کلک کریں اور دیکھیں کہ وہ مخرج منہ اور حلق کے خاکے میں کہاں واقع ہے۔</p>
+
+    <div class="makharij-wrap">
+      <!-- Diagram -->
+      <div class="diagram-box">
+        <svg viewBox="0 0 460 480" xmlns="http://www.w3.org/2000/svg">
+          <!-- head outline -->
+          <path d="M150,55
+                   C230,45 300,70 330,120
+                   C355,150 368,175 372,205
+                   C374,222 366,232 350,238
+                   C345,255 335,268 318,278
+                   C310,300 296,314 278,322
+                   C270,345 262,368 258,400
+                   C256,425 254,448 250,468
+                   L120,468
+                   C118,430 116,395 108,360
+                   C96,330 90,290 92,250
+                   C86,220 84,185 92,150
+                   C98,110 118,75 150,55 Z"
+                fill="none" stroke="var(--paper2)" stroke-width="3" opacity="0.55"/>
+
+          <!-- jauf (oral+pharyngeal empty cavity) -->
+          <g id="hot-jauf">
+            <path class="region" id="region-jauf" d="M215,205 C240,195 262,205 268,225 C272,250 266,275 250,295 C232,300 214,290 208,268 C204,245 206,220 215,205 Z"/>
+          </g>
+
+          <!-- halq (throat tube) -->
+          <g id="hot-halq">
+            <path class="region" id="region-halq" d="M258,235 C272,238 282,250 284,268 C286,300 284,335 278,368 C275,390 270,412 265,432 L235,432 C238,405 240,378 240,350 C240,315 244,278 250,250 C252,244 254,238 258,235 Z"/>
+          </g>
+
+          <!-- lisan (tongue) -->
+          <g id="hot-lisan">
+            <path class="region" id="region-lisan" d="M155,235 C185,222 218,222 240,238 C252,248 254,262 244,272 C220,286 188,288 165,278 C150,270 145,250 155,235 Z"/>
+          </g>
+
+          <!-- shafatain (lips) -->
+          <g id="hot-shafatain">
+            <path class="region" id="region-shafatain" d="M335,165 C348,172 356,185 354,200 C352,213 340,222 326,220 C316,212 313,196 318,182 C322,174 328,168 335,165 Z"/>
+          </g>
+
+          <!-- khaishoom (nasal cavity) -->
+          <g id="hot-khaishoom">
+            <path class="region" id="region-khaishoom" d="M300,118 C316,112 332,118 338,132 C340,144 332,154 318,154 C306,152 298,142 297,130 C297,126 298,122 300,118 Z"/>
+          </g>
+
+          <!-- hotspot labels (numbered points) -->
+          <g class="hotspot" data-target="jauf" transform="translate(238,248)">
+            <circle r="14"/><text x="0" y="5" text-anchor="middle">١</text>
+          </g>
+          <g class="hotspot" data-target="halq" transform="translate(262,320)">
+            <circle r="14"/><text x="0" y="5" text-anchor="middle">٢</text>
+          </g>
+          <g class="hotspot" data-target="lisan" transform="translate(195,252)">
+            <circle r="14"/><text x="0" y="5" text-anchor="middle">٣</text>
+          </g>
+          <g class="hotspot" data-target="shafatain" transform="translate(335,192)">
+            <circle r="14"/><text x="0" y="5" text-anchor="middle">۴</text>
+          </g>
+          <g class="hotspot" data-target="khaishoom" transform="translate(318,133)">
+            <circle r="14"/><text x="0" y="5" text-anchor="middle">۵</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Controls + info -->
+      <div>
+        <div class="makharij-btns">
+          <button class="mk-btn" data-target="jauf">١ الجوف</button>
+          <button class="mk-btn" data-target="halq">٢ الحلق</button>
+          <button class="mk-btn" data-target="lisan">٣ اللسان</button>
+          <button class="mk-btn" data-target="shafatain">۴ الشفتان</button>
+          <button class="mk-btn" data-target="khaishoom">۵ الخیشوم</button>
+        </div>
+
+        <div class="mk-info" id="mk-info">
+          <h3 class="nastaliq">مخرج منتخب کریں</h3>
+          <p class="sub">اوپر دیے گئے کسی بٹن یا خاکے میں نمبر پر کلک کریں</p>
+          <p>ہر مخرج کے ساتھ اس سے نکلنے والے حروف اور مختصر وضاحت یہاں ظاہر ہوگی۔</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SIFAAT ================= -->
+<section id="sifaat">
+  <div class="wrap">
+    <span class="eyebrow">تیسرا سبق</span>
+    <h2 class="section-title nastaliq">صفاتِ حروف (حروف کی خصوصیات)</h2>
+    <p class="section-desc">ہر حرف کی ادائیگی میں مخرج کے ساتھ ساتھ کچھ خصوصیات (صفات) بھی شامل ہوتی ہیں، جن سے حروف کی آواز میں فرق پیدا ہوتا ہے۔ چند بنیادی متضاد جوڑے یہ ہیں:</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>ہمس / جہر</h3>
+        <p><b>ہمس:</b> سانس کے ساتھ ادا ہونے والے حروف (ف ح ث ه ش خ ص س ک ت)۔</p>
+        <p><b>جہر:</b> باقی تمام حروف، جن میں آواز مضبوط اور دبی ہوئی نکلتی ہے۔</p>
+      </div>
+      <div class="card">
+        <h3>شدہ / رخوہ / بین بین</h3>
+        <p><b>شدہ:</b> آواز مکمل رک جائے (أ ج د ق ط ب ک ت)۔</p>
+        <p><b>رخوہ:</b> آواز آزادانہ بہتی رہے۔ درمیانی حالت کو "بین بین" کہتے ہیں۔</p>
+      </div>
+      <div class="card">
+        <h3>استعلاء / استفال</h3>
+        <p><b>استعلاء (موٹے حروف):</b> خ ص ض غ ط ق ظ — زبان اوپر تالو کی طرف بلند ہوتی ہے۔</p>
+        <p><b>استفال:</b> باقی حروف، جن میں زبان نیچے رہتی ہے اور آواز پتلی نکلتی ہے۔</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOON SAKIN ================= -->
+<section id="noon-sakin" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">احکامِ نون ساکن و تنوین</h2>
+    <p class="section-desc">جب نون ساکن (نْ) یا تنوین (ـً ـٍ ـٌ) کے بعد کوئی حرف آئے تو چار میں سے ایک حکم لاگو ہوتا ہے:</p>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>١ — اظہارِ حلقی</h3>
+        <p>جب نون ساکن یا تنوین کے بعد حلق کے چھ حروف میں سے کوئی حرف آئے تو نون کو صاف اور واضح پڑھا جاتا ہے، بغیر غنہ کے۔</p>
+        <div class="letters">
+          <span class="letter-chip">ء</span><span class="letter-chip">ه</span>
+          <span class="letter-chip">ع</span><span class="letter-chip">ح</span>
+          <span class="letter-chip">غ</span><span class="letter-chip">خ</span>
+        </div>
+        <div class="example">مثال: مَنْ آمَنَ، عَلِيْمٌ حَكِيْمٌ</div>
+      </div>
+
+      <div class="card">
+        <h3>٢ — اِدغام</h3>
+        <p>نون ساکن یا تنوین کے بعد چھ حروف میں سے کوئی حرف آئے تو نون اُس میں مل جاتا ہے۔ اِدغام کی دو قسمیں ہیں:</p>
+        <p><b>بِغُنّہ</b> (غنے کے ساتھ):</p>
+        <div class="letters">
+          <span class="letter-chip">ي</span><span class="letter-chip">ن</span>
+          <span class="letter-chip">م</span><span class="letter-chip">و</span>
+        </div>
+        <p><b>بِلاغُنّہ</b> (غنے کے بغیر):</p>
+        <div class="letters">
+          <span class="letter-chip">ل</span><span class="letter-chip">ر</span>
+        </div>
+        <div class="example">مثال: مَنْ يَّقُوْلُ، مِنْ رَّبِّهِمْ</div>
+      </div>
+
+      <div class="card">
+        <h3>٣ — اِقلاب</h3>
+        <p>جب نون ساکن یا تنوین کے بعد "ب" آئے تو نون کو میمِ مخفی (چھپی ہوئی میم) کی آواز میں بدل کر غنے کے ساتھ پڑھا جاتا ہے۔</p>
+        <div class="letters"><span class="letter-chip">ب</span></div>
+        <div class="example">مثال: مِنْۢ بَعْدِ (اصل: مِنْ بَعْدِ)</div>
+      </div>
+
+      <div class="card">
+        <h3>۴ — اِخفاء</h3>
+        <p>باقی ماندہ پندرہ حروف میں سے کوئی حرف آئے تو نون کو نہ مکمل ظاہر کیا جاتا ہے، نہ مکمل غائب — بلکہ غنے کے ساتھ ملی جلی آواز میں پڑھا جاتا ہے۔</p>
+        <div class="letters">
+          <span class="letter-chip">ت</span><span class="letter-chip">ث</span><span class="letter-chip">ج</span>
+          <span class="letter-chip">د</span><span class="letter-chip">ذ</span><span class="letter-chip">ز</span>
+          <span class="letter-chip">س</span><span class="letter-chip">ش</span><span class="letter-chip">ص</span>
+          <span class="letter-chip">ض</span><span class="letter-chip">ط</span><span class="letter-chip">ظ</span>
+          <span class="letter-chip">ف</span><span class="letter-chip">ق</span><span class="letter-chip">ک</span>
+        </div>
+        <div class="example">مثال: مِنْ ثَمَرَةٍ، اَنْزَلْنَا</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEEM SAKIN ================= -->
+<section id="meem-sakin">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">احکامِ میم ساکن</h2>
+    <p class="section-desc">میم ساکن (مْ) کے بعد آنے والے حرف کے مطابق تین احکام ہوتے ہیں:</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>اِخفائے شفوی</h3>
+        <p>میم ساکن کے بعد "ب" آئے تو میم کو ہونٹ بند کیے بغیر، ہلکی سی غنے کی آواز کے ساتھ پڑھا جاتا ہے۔</p>
+        <div class="letters"><span class="letter-chip">ب</span></div>
+        <div class="example">مثال: تَرْمِيْهِمْ بِحِجَارَةٍ</div>
+      </div>
+      <div class="card">
+        <h3>اِدغامِ مثلین</h3>
+        <p>میم ساکن کے بعد ایک اور میم آئے تو دونوں مل کر ایک مشدد میم بن جاتے ہیں، غنے کے ساتھ۔</p>
+        <div class="letters"><span class="letter-chip">م</span></div>
+        <div class="example">مثال: لَهُمْ مَّا فِي السَّمٰوٰتِ</div>
+      </div>
+      <div class="card">
+        <h3>اِظہارِ شفوی</h3>
+        <p>میم ساکن کے بعد "ب" اور "م" کے علاوہ کوئی اور حرف آئے تو میم کو واضح اور صاف پڑھا جاتا ہے، ہونٹ بند کر کے۔</p>
+        <div class="example">مثال: اَنْعَمْتَ عَلَيْهِمْ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QALQALAH ================= -->
+<section id="qalqalah" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">قلقلہ</h2>
+    <p class="section-desc">قلقلہ کا معنی ہے "حرکت اور جنبش"۔ جب پانچ مخصوص حروف ساکن ہوں تو ان کی ادائیگی میں مخرج سے ایک ہلکا سا اچھال یا جھٹکا پیدا ہوتا ہے۔ یہ حروف مندرجہ ذیل لفظ میں یکجا ہیں:</p>
+    <div class="card">
+      <h3 class="nastaliq" style="font-size:30px; text-align:center;">قُطْبُ جَدٍّ</h3>
+      <div class="letters" style="justify-content:center;">
+        <span class="letter-chip">ق</span><span class="letter-chip">ط</span>
+        <span class="letter-chip">ب</span><span class="letter-chip">ج</span>
+        <span class="letter-chip">د</span>
+      </div>
+      <p style="margin-top:16px;"><b>قلقلہ صغریٰ:</b> جب یہ حروف لفظ کے درمیان ساکن ہوں۔ مثال: يَقْطَعُوْنَ</p>
+      <p><b>قلقلہ کبریٰ:</b> جب یہ حروف وقف کی وجہ سے لفظ کے آخر میں ساکن ہو جائیں، اس میں اچھال زیادہ نمایاں ہوتا ہے۔ مثال: وَقْف پر مَحِيْطْ</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MADD ================= -->
+<section id="madd">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">مدود (حروفِ مد کی لمبائی)</h2>
+    <p class="section-desc">"مد" کا معنی ہے آواز کو لمبا کھینچنا۔ حروفِ مد تین ہیں: ا، و، ي (بشرطیکہ ان سے پہلے بالترتیب فتحہ، پیش اور زیر ہو)۔</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>مدِ اصلی (طبیعی)</h3>
+        <p><span class="badge-harakat">٢ حرکات</span>کسی سبب (ہمزہ یا سکون) کے بغیر عام مد، جو ہر حالت میں دو حرکت (تقریباً ایک الف) کے برابر کھینچا جاتا ہے۔</p>
+        <div class="example">مثال: قَالَ، يَقُوْلُ، قِيْلَ</div>
+      </div>
+      <div class="card">
+        <h3>مدِ متصل</h3>
+        <p><span class="badge-harakat">۴ تا ۵ حرکات</span>جب حرفِ مد کے بعد اسی کلمے میں ہمزہ آ جائے۔</p>
+        <div class="example">مثال: جَاءَ، السَّمَاءِ</div>
+      </div>
+      <div class="card">
+        <h3>مدِ منفصل</h3>
+        <p><span class="badge-harakat">۴ تا ۵ حرکات</span>جب حرفِ مد ایک کلمے کے آخر میں ہو اور ہمزہ اگلے کلمے کے شروع میں آئے۔</p>
+        <div class="example">مثال: يٰٓاَيُّهَا، فِيْۤ اَنْفُسِكُمْ</div>
+      </div>
+      <div class="card">
+        <h3>مدِ لازم</h3>
+        <p><span class="badge-harakat">۶ حرکات</span>جب حرفِ مد کے بعد ایک ہی کلمے میں سکون لازم (اصلی) آئے، جیسے تشدید یا سکون۔ یہ سب سے لمبا مد ہے۔</p>
+        <div class="example">مثال: الضَّآلِّيْنَ، الْحَاۤقَّةُ</div>
+      </div>
+      <div class="card">
+        <h3>مدِ عارض للسکون</h3>
+        <p><span class="badge-harakat">٢ ، ۴ یا ۶ حرکات</span>جب وقف کے سبب کلمے کے آخری حرف کو ساکن پڑھا جائے اور اس سے پہلے حرفِ مد ہو۔ قاری کی مرضی سے کم، درمیانی یا زیادہ لمبائی جائز ہے۔</p>
+        <div class="example">مثال: رَحِيْمْ (وقف کی حالت میں)</div>
+      </div>
+      <div class="card">
+        <h3>مدِ لین</h3>
+        <p>جب "وْ" یا "يْ" ساکن ہوں اور ان سے پہلے فتحہ ہو، اور وقف کی وجہ سے آخری حرف ساکن ہو جائے۔</p>
+        <div class="example">مثال: خَوْفْ، بَيْتْ (وقف کی حالت میں)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GHUNNAH ================= -->
+<section id="ghunnah" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">غنہ</h2>
+    <p class="section-desc">غنہ ایک آواز ہے جو ناک کی گھنٹی (خیشوم) سے نکلتی ہے۔ یہ آواز مشدد نون (نّ) اور مشدد میم (مّ) میں ہمیشہ پائی جاتی ہے، اور اسے دو حرکت کی مقدار تک کھینچا جاتا ہے۔</p>
+    <div class="card">
+      <p>غنہ کی آواز درجہ بندی کے لحاظ سے مختلف مقامات پر کم و بیش ہوتی ہے — مکمل مشدد نون/میم میں سب سے زیادہ، اِدغام و اِقلاب میں درمیانی، اور اِخفاء میں بھی نمایاں طور پر موجود ہوتی ہے۔</p>
+      <div class="example">مثال: إِنَّ، ثُمَّ، إِنَّمَا</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LAM RA ================= -->
+<section id="lam-ra">
+  <div class="wrap">
+    <span class="eyebrow">اہم قاعدہ</span>
+    <h2 class="section-title nastaliq">لام اور را کے احکام</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>لفظِ "اللہ" میں لام</h3>
+        <p><b>تفخیم (موٹا پن):</b> جب لفظِ "اللہ" سے پہلے فتحہ یا پیش ہو۔ مثال: قَالَ اللّٰهُ، هُوَ اللّٰهُ</p>
+        <p><b>ترقیق (پتلا پن):</b> جب لفظِ "اللہ" سے پہلے زیر ہو۔ مثال: بِسْمِ اللّٰهِ</p>
+      </div>
+      <div class="card">
+        <h3>حرفِ "را" کے احکام</h3>
+        <p><b>تفخیم:</b> جب را پر فتحہ یا پیش ہو، یا ساکن ہو اور اس سے پہلے فتحہ/پیش ہو۔ مثال: رَبَّنَا، الْقُرْآنُ</p>
+        <p><b>ترقیق:</b> جب را پر زیر ہو، یا ساکن ہو اور اس سے پہلے زیر ہو۔ مثال: رِجَالٌ، مِرْيَةٍ</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAQF ================= -->
+<section id="waqf" class="alt">
+  <div class="wrap">
+    <span class="eyebrow">آخری سبق</span>
+    <h2 class="section-title nastaliq">علاماتِ وقف</h2>
+    <p class="section-desc">قرآنِ کریم کے مصحف میں مختلف مقامات پر رکنے یا نہ رکنے کی رہنمائی کے لیے علامات درج ہوتی ہیں:</p>
+    <table class="waqf">
+      <thead>
+        <tr><th>علامت</th><th>نام</th><th>مطلب</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="sign">مـ</td><td>وقفِ لازم</td><td>یہاں رکنا ضروری ہے، ورنہ معنی بدل سکتا ہے۔</td></tr>
+        <tr><td class="sign">لا</td><td>عدم وقف</td><td>یہاں رکنا نہیں چاہیے، آگے ملا کر پڑھیں۔</td></tr>
+        <tr><td class="sign">ج</td><td>وقفِ جائز</td><td>رکنا اور نہ رکنا دونوں جائز ہیں۔</td></tr>
+        <tr><td class="sign">صلی</td><td>وقفِ مجوز</td><td>نہ رکنا بہتر ہے، مگر رکنا بھی جائز ہے۔</td></tr>
+        <tr><td class="sign">قلی</td><td>وقفِ مرجح</td><td>رکنا بہتر ہے، مگر نہ رکنا بھی جائز ہے۔</td></tr>
+        <tr><td class="sign">ط</td><td>وقفِ مطلق</td><td>مکمل ٹھہراؤ، جملہ مکمل ہو چکا ہے۔</td></tr>
+        <tr><td class="sign">∴&nbsp;&nbsp;∴</td><td>معانقہ</td><td>دو مقامات میں سے کسی ایک پر رکنا چاہیے، دونوں پر نہیں۔</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="nastaliq" style="font-size:20px;" >﴾ وَرَتِّلِ الْقُرْآنَ تَرْتِيْلًا ﴿</p>
+    <p>یہ ویب سائٹ تعلیمی مقاصد کے لیے بنائی گئی ہے۔ صحیح تلفظ اور مشق کے لیے کسی مستند <span class="gold">قاری یا حافظ</span> سے رجوع کریں۔</p>
+    <p style="margin-top:18px; font-size:14px;">تیار کردہ از <span class="gold nastaliq" style="font-size:18px;">زین رفیق</span></p>
+  </div>
+</footer>
+
+<button id="back-to-top" title="اوپر جائیں" aria-label="اوپر جائیں">↑</button>
+
+<script>
+  const makharijData = {
+    jauf: {
+      title: "١ — اَلْجَوْف (خالی جگہ)",
+      sub: "منہ اور حلق کی خالی فضا",
+      letters: ["ا","و","ي"],
+      desc: "الجوف سے مراد منہ اور حلق کی وہ خالی جگہ ہے جہاں سے کوئی مقرر نقطہ نہیں بلکہ ہوا آزادانہ گزرتی ہے۔ اسی جگہ سے تینوں حروفِ مد (ساکن الف، ساکن واؤ ماقبل مضموم، ساکن ی ماقبل مکسور) نکلتے ہیں۔"
+    },
+    halq: {
+      title: "٢ — اَلْحَلْق (حلق)",
+      sub: "تین حصے: اقصیٰ، وسط، ادنیٰ الحلق",
+      letters: ["ء","ه","ع","ح","غ","خ"],
+      desc: "حلق کے تین حصے ہیں: اقصیٰ الحلق (حلق کا سب سے نچلا حصہ) سے ء اور ه نکلتے ہیں، وسطِ حلق سے ع اور ح، اور ادنیٰ الحلق (منہ کے قریب) سے غ اور خ نکلتے ہیں۔"
+    },
+    lisan: {
+      title: "٣ — اَللِّسَان (زبان)",
+      sub: "زبان کے مختلف حصوں سے سب سے زیادہ حروف",
+      letters: ["ق","ک","ج","ش","ي","ض","ل","ن","ر","ط","د","ت","ص","س","ز","ظ","ذ","ث"],
+      desc: "زبان سے عربی حروفِ تہجی کی سب سے بڑی تعداد (اٹھارہ حروف) نکلتی ہے۔ زبان کی جڑ سے لے کر نوک تک، مختلف مقامات تالو اور دانتوں سے مل کر الگ الگ حروف بناتے ہیں — مثلاً ق و ک زبان کی جڑ سے، ج ش ي درمیانی حصے سے، اور ط د ت، ص س ز، ظ ذ ث زبان کی نوک اور دانتوں کے قریب سے۔"
+    },
+    shafatain: {
+      title: "۴ — اَلشَّفَتَان (دونوں ہونٹ)",
+      sub: "ہونٹوں سے نکلنے والے حروف",
+      letters: ["ف","و","ب","م"],
+      desc: "ف نچلے ہونٹ کے کنارے اور اوپر کے دانتوں کے ملنے سے نکلتا ہے۔ و، ب اور م دونوں ہونٹوں کے آپس میں ملنے سے ادا ہوتے ہیں۔"
+    },
+    khaishoom: {
+      title: "۵ — اَلْخَیْشُوْم (ناک کی گھنٹی)",
+      sub: "غنے کی آواز کا منبع",
+      letters: ["نّ","مّ"],
+      desc: "خیشوم ناک کے اندر وہ مقام ہے جہاں سے غنہ کی آواز نکلتی ہے۔ یہ کسی مستقل حرف کا مخرج نہیں، بلکہ مشدد نون اور مشدد میم کے ساتھ آنے والی غنے کی آواز اسی جگہ سے پیدا ہوتی ہے۔"
+    }
+  };
+
+  const buttons = document.querySelectorAll('.mk-btn');
+  const hotspots = document.querySelectorAll('.hotspot');
+  const regions = document.querySelectorAll('.region');
+  const infoBox = document.getElementById('mk-info');
+
+  function activate(key){
+    buttons.forEach(b => b.classList.toggle('active', b.dataset.target === key));
+    hotspots.forEach(h => h.classList.toggle('active', h.dataset.target === key));
+    regions.forEach(r => r.classList.toggle('active', r.id === 'region-' + key));
+
+    const d = makharijData[key];
+    infoBox.innerHTML = `
+      <h3 class="nastaliq">${d.title}</h3>
+      <p class="sub">${d.sub}</p>
+      <div class="letters">${d.letters.map(l => `<span class="letter-chip">${l}</span>`).join('')}</div>
+      <p>${d.desc}</p>
+    `;
+  }
+
+  buttons.forEach(b => b.addEventListener('click', () => activate(b.dataset.target)));
+  hotspots.forEach(h => h.addEventListener('click', () => activate(h.dataset.target)));
+
+  // reading progress bar + back-to-top button
+  const progressBar = document.getElementById('progress-bar');
+  const backToTop = document.getElementById('back-to-top');
+
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = pct + '%';
+    backToTop.classList.toggle('show', scrollTop > 500);
+  });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
